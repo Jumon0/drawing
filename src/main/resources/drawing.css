@@ -1,0 +1,10 @@
+.root { -fx-font-family: "SansSerif"; -fx-font-size: 13px; -fx-background-color: #f7f8fa; }
+.label { -fx-text-fill: #243543; }
+.section-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.text-field { -fx-background-color: white; -fx-background-radius: 3px; -fx-border-color: #b6c1ca; -fx-border-radius: 3px; -fx-padding: 3px 6px; }
+.text-field:focused { -fx-border-color: #245e80; }
+.button { -fx-background-color: #e5eaf0; -fx-text-fill: #243543; -fx-padding: 7px 10px; -fx-background-radius: 3px; }
+.button.primary { -fx-background-color: #245e80; -fx-text-fill: white; }
+.button:focused { -fx-border-color: #627586; -fx-border-radius: 3px; }
+#status { -fx-font-weight: bold; }
+#status.error { -fx-text-fill: #952e20; }

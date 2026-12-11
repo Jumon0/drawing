@@ -1,0 +1,13 @@
+.gradle/
+.idea/
+*.iml
+build/
+out/
+logs/
+*.log
+*.class
+/lib/
+/javadoc/
+/evidence/
+/Drawing28*.jar
+/example.png

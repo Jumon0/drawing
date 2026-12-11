@@ -1,0 +1,9 @@
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="Console"><PatternLayout pattern="%level %msg%n"/></Console>
+    <File name="File" fileName="logs/drawing.log" append="true">
+      <PatternLayout pattern="%d{ISO8601} %level %msg%n" charset="UTF-8"/>
+    </File>
+  </Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="Console"/><AppenderRef ref="File"/></Root></Loggers>
+</Configuration>

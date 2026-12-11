@@ -1,0 +1,2 @@
+JavaFX 21.0.6; Log4j API/Core 2.25.3; see bundled license and notice files.
+JUnit Platform 1.11.4 and Monocle 21.0.2 are test-only dependencies.

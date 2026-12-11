@@ -1,0 +1,108 @@
+plugins {
+    id 'application'
+}
+
+group = 'ru.drawing'
+version = '1.0.0'
+
+repositories { mavenCentral() }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+application { mainClass = 'ru.drawing.Launcher' }
+
+def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def arch = System.getProperty('os.arch').toLowerCase(Locale.ROOT)
+def arm = arch in ['aarch64', 'arm64']
+def x64 = arch in ['amd64', 'x86_64', 'x64']
+def hostPlatform = os.contains('mac') ? (arm ? 'mac-aarch64' : x64 ? 'mac' : 'unsupported') :
+        os.contains('win') && x64 ? 'win' : os.contains('linux') && x64 ? 'linux' : 'unsupported'
+def javafxPlatform = providers.gradleProperty('javafxPlatform').getOrElse(hostPlatform)
+if (!(javafxPlatform in ['win', 'linux', 'mac', 'mac-aarch64'])) {
+    throw new GradleException("Unsupported platform: ${javafxPlatform}")
+}
+def javafxVersion = '21.0.6'
+// Optional offline fallback: point at lib from the original distribution.
+def localLib = providers.gradleProperty('localLib').orNull
+
+configurations {
+    javafxLibraries
+    monocle
+    implementation.extendsFrom(javafxLibraries)
+}
+sourceSets {
+    guiCheck {
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += output + sourceSets.main.runtimeClasspath
+    }
+}
+
+dependencies {
+    if (localLib != null) {
+        ['base', 'graphics', 'controls'].each { module ->
+            javafxLibraries files("${localLib}/${javafxPlatform}/javafx-${module}-${javafxVersion}-${javafxPlatform}.jar")
+        }
+        implementation files("${localLib}/log4j-api-2.25.3.jar", "${localLib}/log4j-core-2.25.3.jar")
+        testImplementation files("${localLib}/test/junit-platform-console-standalone-1.11.4.jar")
+        monocle files("${localLib}/test/openjfx-monocle-21.0.2.jar")
+    } else {
+        ['base', 'graphics', 'controls'].each { module ->
+            javafxLibraries("org.openjfx:javafx-${module}:${javafxVersion}:${javafxPlatform}") { transitive = false }
+        }
+        implementation 'org.apache.logging.log4j:log4j-api:2.25.3'
+        implementation 'org.apache.logging.log4j:log4j-core:2.25.3'
+        testImplementation 'org.junit.platform:junit-platform-console-standalone:1.11.4'
+        monocle('org.testfx:openjfx-monocle:21.0.2') { transitive = false }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+test {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed' }
+}
+javadoc {
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.addBooleanOption('private', true)
+    options.addBooleanOption('notimestamp', true)
+    options.addStringOption('Xdoclint:all,-missing', '-quiet')
+}
+
+// Package application classes and runtime dependencies into one executable JAR.
+jar {
+    archiveFileName = "Drawing28-${javafxPlatform}.jar"
+    manifest { attributes('Main-Class': application.mainClass.get(), 'Multi-Release': 'true') }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
+    exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'module-info.class',
+            'META-INF/versions/**/module-info.class', 'META-INF/INDEX.LIST'
+}
+
+tasks.register('assembleProject') {
+    group = 'build'
+    description = 'Builds the executable JAR, runs unit tests and creates JavaDoc.'
+    dependsOn jar, test, javadoc
+}
+
+// Preserve the original headless GUI checks and evidence generation.
+tasks.register('guiCheck', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('guiCheckClasses')
+    mainClass = 'ru.drawing.GuiChecks'
+    classpath = sourceSets.guiCheck.runtimeClasspath.filter { !it.name.startsWith('javafx-') }
+    doFirst {
+        if (javafxPlatform != hostPlatform) {
+            throw new GradleException('GUI checks require JavaFX libraries for the current host.')
+        }
+        jvmArgs '--module-path', configurations.javafxLibraries.asPath, '--add-modules', 'javafx.controls',
+                '--patch-module', 'javafx.graphics=' + configurations.monocle.singleFile.absolutePath,
+                '-Dglass.platform=Monocle', '-Dmonocle.platform=Headless', '-Dprism.order=sw',
+                '-Djava.awt.headless=true'
+    }
+    args layout.buildDirectory.dir('gui-check/evidence').get().asFile.absolutePath
+}
