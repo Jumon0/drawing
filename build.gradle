@@ -75,7 +75,7 @@ javadoc {
 
 // Package application classes and runtime dependencies into one executable JAR.
 jar {
-    archiveFileName = "Drawing28-${javafxPlatform}.jar"
+    archiveFileName = "Drawing-${javafxPlatform}.jar"
     manifest { attributes('Main-Class': application.mainClass.get(), 'Multi-Release': 'true') }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }

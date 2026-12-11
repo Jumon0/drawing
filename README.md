@@ -21,10 +21,10 @@
 
 | Файл | Назначение |
 |---|---|
-| `Drawing28-win.jar` | Windows x64 |
-| `Drawing28-linux.jar` | Linux x64 |
-| `Drawing28-mac.jar` | macOS Intel |
-| `Drawing28-mac-aarch64.jar` | macOS Apple Silicon |
+| `Drawing-win.jar` | Windows x64 |
+| `Drawing-linux.jar` | Linux x64 |
+| `Drawing-mac.jar` | macOS Intel |
+| `Drawing-mac-aarch64.jar` | macOS Apple Silicon |
 
 Каждая сборка содержит необходимые библиотеки JavaFX и Log4j. Устанавливать их отдельно для запуска не требуется.
 
@@ -35,31 +35,31 @@
 **Windows x64**
 
 ```powershell
-java -jar Drawing28-win.jar
+java -jar Drawing-win.jar
 ```
 
 **Linux x64**
 
 ```bash
-java -jar Drawing28-linux.jar
+java -jar Drawing-linux.jar
 ```
 
 **macOS Intel**
 
 ```bash
-java -jar Drawing28-mac.jar
+java -jar Drawing-mac.jar
 ```
 
 **macOS Apple Silicon**
 
 ```bash
-java -jar Drawing28-mac-aarch64.jar
+java -jar Drawing-mac-aarch64.jar
 ```
 
 Для сохранения рисунка с начальными параметрами без ручного управления формой предусмотрен аргумент `--sample`, например:
 
 ```powershell
-java -jar Drawing28-win.jar --sample example.png
+java -jar Drawing-win.jar --sample example.png
 ```
 
 Для запуска требуется графическая среда. Gradle и IntelliJ IDEA для запуска готового JAR не нужны.

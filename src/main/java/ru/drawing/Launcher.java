@@ -10,7 +10,7 @@ public final class Launcher {
      */
     public static void main(String[] args) {
         if (args.length != 0 && (args.length != 2 || !args[0].equals("--sample"))) {
-            System.err.println("Запуск: java -jar Drawing28-<platform>.jar [--sample файл.png]");
+            System.err.println("Запуск: java -jar Drawing-<platform>.jar [--sample файл.png]");
             System.exit(2);
         }
         Application.launch(DrawingApp.class, args);
