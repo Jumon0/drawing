@@ -66,11 +66,35 @@ test {
     testLogging { events 'passed', 'failed' }
 }
 javadoc {
+    options.locale = 'ru'
     options.encoding = 'UTF-8'
     options.charSet = 'UTF-8'
     options.addBooleanOption('private', true)
     options.addBooleanOption('notimestamp', true)
     options.addStringOption('Xdoclint:all,-missing', '-quiet')
+}
+
+def apiDocs = tasks.named('javadoc', Javadoc)
+
+def javadocZip = tasks.register('javadocZip', Zip) {
+    group = 'documentation'
+    description = 'Packages the generated HTML documentation for offline use.'
+    archiveFileName = 'Drawing-javadoc.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+    from(apiDocs) { into 'javadoc' }
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+tasks.register('syncJavadoc', Sync) {
+    group = 'documentation'
+    description = 'Refreshes the generated documentation in docs/javadoc.'
+    from apiDocs
+    into layout.projectDirectory.dir('docs/javadoc')
+}
+
+tasks.named('build') {
+    dependsOn javadocZip
 }
 
 // Package application classes and runtime dependencies into one executable JAR.
@@ -85,8 +109,8 @@ jar {
 
 tasks.register('assembleProject') {
     group = 'build'
-    description = 'Builds the executable JAR, runs unit tests and creates JavaDoc.'
-    dependsOn jar, test, javadoc
+    description = 'Builds the executable JAR, runs unit tests and packages Javadoc.'
+    dependsOn jar, test, javadocZip
 }
 
 // Preserve the original headless GUI checks and evidence generation.

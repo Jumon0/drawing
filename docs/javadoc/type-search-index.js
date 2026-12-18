@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"ru.drawing","l":"DrawingApp"},{"p":"ru.drawing","l":"Figure"},{"p":"ru.drawing","l":"Generator"},{"p":"ru.drawing","l":"Kind"},{"p":"ru.drawing","l":"Launcher"},{"p":"ru.drawing","l":"Plot"},{"p":"ru.drawing","l":"Png"},{"p":"ru.drawing","l":"Settings"}];updateSearchResults();

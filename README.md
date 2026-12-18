@@ -4,6 +4,10 @@
 
 Приложение генерирует рисунок из геометрических фигур по заданным количествам, границам координатной области и кучности. Управление параметрами осуществляется через графический интерфейс JavaFX.
 
+**[Javadoc — классы и методы](docs/README.md)** · [HTML-файлы](docs/javadoc/) · [Скачать Javadoc v1.0.0 (ZIP)](https://github.com/Jumon0/drawing/releases/download/v1.0.0/Drawing-javadoc.zip)
+
+В скачанном проекте откройте `docs/javadoc/index.html` в браузере. В отдельном архиве документации откройте `javadoc/index.html` после распаковки.
+
 ## Возможности
 
 - Генерация шести видов фигур: линий, окружностей, прямоугольников, треугольников, парабол и трапеций.
@@ -82,12 +86,13 @@ java -jar Drawing-win.jar --sample example.png
 bash gradlew clean assembleProject
 ```
 
-Задача `assembleProject` собирает JAR, выполняет модульные тесты и генерирует JavaDoc.
+Задачи `assembleProject` и `build` собирают JAR, выполняют модульные тесты и создают документацию Javadoc в форматах HTML и ZIP.
 
-Результаты сборки:
+Результаты сборки находятся в каталоге `build`.
 
-- `build/libs/` — исполняемые JAR-файлы;
-- `build/docs/javadoc/index.html` — HTML-документация;
+- `build/libs/` — исполняемые JAR-файлы.
+- `build/docs/javadoc/index.html` — HTML-документация.
+- `build/distributions/Drawing-javadoc.zip` — архив документации.
 - `build/reports/tests/test/index.html` — отчёт модульных тестов.
 
 По умолчанию платформа определяется по операционной системе и архитектуре Java, используемой для запуска Gradle. Для сборки под другую платформу предусмотрен параметр `javafxPlatform`:
@@ -98,6 +103,18 @@ bash gradlew clean assembleProject
 - macOS Apple Silicon: `bash gradlew jar -PjavafxPlatform=mac-aarch64`
 
 В Windows вместо `bash gradlew` используется `.\gradlew.bat`. Для сохранения всех сборок не выполняйте `clean` между этими командами.
+
+## Сборка Javadoc
+
+Для генерации документации нужен JDK 21. Команды выполняются из корня проекта.
+
+| Задача | Windows PowerShell | Linux и macOS |
+|---|---|---|
+| Создать HTML в `build/docs/javadoc/` | `.\gradlew.bat javadoc` | `bash gradlew javadoc` |
+| Собрать архив с HTML | `.\gradlew.bat javadocZip` | `bash gradlew javadocZip` |
+| Обновить [копию в репозитории](docs/javadoc/) | `.\gradlew.bat syncJavadoc` | `bash gradlew syncJavadoc` |
+
+Задача `syncJavadoc` синхронизирует содержимое `docs/javadoc/` с результатом генерации. Изменения в описаниях вносите в комментарии исходного кода. Затем выполните `syncJavadoc` и добавьте обновлённые файлы в коммит.
 
 ## Тестирование
 
@@ -119,6 +136,7 @@ bash gradlew guiCheck
 
 ## Структура проекта
 
+- [`docs/javadoc/`](docs/javadoc/) — сгенерированная документация.
 - `src/main/java/ru/drawing/` — исходный код приложения.
 - `src/main/resources/` — ресурсы приложения и конфигурация Log4j.
 - `src/test/java/` — модульные тесты.
@@ -137,7 +155,7 @@ bash gradlew guiCheck
 - Gradle 8.14.3 — сборка и управление зависимостями.
 - JUnit 5 — модульное тестирование.
 - TestFX Monocle — проверка графического интерфейса без физического дисплея.
-- JavaDoc — генерация HTML-документации.
+- Javadoc — генерация HTML-документации.
 - Stream API — обработка коллекций и проверка параметров.
 
 ## Ограничения
@@ -149,6 +167,6 @@ bash gradlew guiCheck
 - При включённой сетке длина каждой стороны области не должна превышать 120 шагов сетки.
 - Размер экспортируемого изображения — 630 × 448 пикселей.
 
-## Документация
+## Отчёт
 
-HTML-документация генерируется с помощью JavaDoc. Описание алгоритмов, диаграммы, результаты испытаний и список использованных источников приведены в отчёте по курсовой работе.
+В отчёте по курсовой работе приведены описание алгоритмов, диаграммы, результаты испытаний и список использованных источников.
