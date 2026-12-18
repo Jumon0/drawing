@@ -7,6 +7,10 @@ public enum Kind {
 
     final String label;
 
-    /** Сохраняет подпись счётчика. */
+    /**
+     * Сохраняет подпись поля количества фигур данного вида.
+     *
+     * @param label текст подписи в форме
+     */
     Kind(String label) { this.label = label; }
 }

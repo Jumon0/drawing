@@ -26,7 +26,11 @@ public final class DrawingApp extends Application {
     private final Canvas canvas = new Canvas(630, 448);
     private final Label status = new Label();
 
-    /** Создаёт окно, генерирует первый рисунок, поддерживает пакетный пример. */
+    /**
+     * Открывает окно приложения. С аргументом {@code --sample} сохраняет первый рисунок в PNG и завершает работу.
+     *
+     * @param stage главное окно, созданное JavaFX
+     */
     @Override public void start(Stage stage) {
         showWindow(stage);
         List<String> args = getParameters().getRaw();
@@ -43,7 +47,11 @@ public final class DrawingApp extends Application {
         }
     }
 
-    /** Связывает реальные элементы формы, открывает окно и строит первый рисунок. */
+    /**
+     * Создаёт форму, назначает обработчики кнопок и строит первый рисунок.
+     *
+     * @param stage окно для формы и предварительного просмотра
+     */
     void showWindow(Stage stage) {
         canvas.setId("canvas");
         GridPane form = form();
@@ -75,14 +83,23 @@ public final class DrawingApp extends Application {
         LOG.info("Окно готово");
     }
 
-    /** Оформляет заголовок группы элементов формы. */
+    /**
+     * Создаёт заголовок раздела формы.
+     *
+     * @param text текст заголовка
+     * @return метка со стилем {@code section-title}
+     */
     private Label sectionLabel(String text) {
         Label label = new Label(text);
         label.getStyleClass().add("section-title");
         return label;
     }
 
-    /** Создаёт группу полей в порядке ввода параметров. */
+    /**
+     * Заполняет форму начальными значениями и включает сетку.
+     *
+     * @return панель с подписями и полями ввода
+     */
     private GridPane form() {
         GridPane pane = new GridPane();
         pane.setHgap(8);
@@ -101,7 +118,14 @@ public final class DrawingApp extends Application {
         return pane;
     }
 
-    /** Добавляет подписанное текстовое поле и сохраняет его идентификатор. */
+    /**
+     * Добавляет строку в форму и регистрирует поле по ключу.
+     *
+     * @param pane панель для новой строки
+     * @param key идентификатор поля в форме и в коллекции полей
+     * @param title подпись поля
+     * @param value начальное значение
+     */
     private void add(GridPane pane, String key, String title, String value) {
         TextField field = new TextField(value);
         field.setId(key);
@@ -113,7 +137,13 @@ public final class DrawingApp extends Application {
         fields.put(key, field);
     }
 
-    /** Преобразует поле в целое число, указывая ошибочный параметр. */
+    /**
+     * Считывает целое число, удаляя пробелы по краям строки.
+     *
+     * @param key идентификатор зарегистрированного поля
+     * @return значение поля в виде целого числа
+     * @throws IllegalArgumentException если строка пуста, содержит неверное число или значение выходит за диапазон {@code int}
+     */
     private int number(String key) {
         try {
             return Integer.parseInt(fields.get(key).getText().strip());
@@ -123,7 +153,12 @@ public final class DrawingApp extends Application {
         }
     }
 
-    /** Разбирает зерно или выбирает его автоматически. */
+    /**
+     * Определяет зерно генератора для текущего рисунка.
+     *
+     * @return введённое зерно или случайное число, если поле пусто
+     * @throws IllegalArgumentException если непустое значение нельзя преобразовать в {@code long}
+     */
     private long seed() {
         String value = fields.get("seed").getText().strip();
         if (value.isEmpty()) return ThreadLocalRandom.current().nextLong();
@@ -153,13 +188,21 @@ public final class DrawingApp extends Application {
         }
     }
 
-    /** Показывает ошибку в строке состояния, сохраняя последний рисунок. */
+    /**
+     * Выводит ошибку в строке состояния, сохраняя последний рисунок.
+     *
+     * @param message сообщение для пользователя
+     */
     private void showError(String message) {
         if (!status.getStyleClass().contains("error")) status.getStyleClass().add("error");
         status.setText(message);
     }
 
-    /** Предлагает выбрать PNG и сообщает о результате записи. */
+    /**
+     * Предлагает выбрать путь для сохранения PNG. При отмене оставляет файл и строку состояния без изменений.
+     *
+     * @param stage родительское окно диалога сохранения
+     */
     private void chooseFile(Stage stage) {
         FileChooser dialog = new FileChooser();
         dialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("PNG", "*.png"));
@@ -176,7 +219,14 @@ public final class DrawingApp extends Application {
         }
     }
 
-    /** Записывает видимую область холста по указанному пути. */
+    /**
+     * Сохраняет снимок холста и записывает путь в журнал.
+     *
+     * @param path путь к выходному PNG-файлу
+     * @throws IOException если снимок не удалось записать
+     * @throws SecurityException если доступ к файлу запрещён
+     * @throws IllegalStateException если вызов выполнен вне потока JavaFX Application Thread
+     */
     private void export(Path path) throws IOException {
         Png.save(canvas.snapshot(null, null), path);
         LOG.info("PNG: {}", path);

@@ -89,10 +89,22 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-counts">counts</span></code> - количество фигур каждого вида в порядке <a href="Kind.html" title="enum class in ru.drawing"><code>Kind</code></a>, суммарно до 600</dd>
+<dd><code><span id="param-left">left</span></code> - левая граница области</dd>
+<dd><code><span id="param-right">right</span></code> - правая граница, строго больше левой</dd>
+<dd><code><span id="param-bottom">bottom</span></code> - нижняя граница области</dd>
+<dd><code><span id="param-top">top</span></code> - верхняя граница, строго больше нижней</dd>
+<dd><code><span id="param-density">density</span></code> - кучность расположения центров от 0 до 100 процентов</dd>
+<dd><code><span id="param-step">step</span></code> - шаг сетки от 1 до 20 000 единиц</dd>
+<dd><code><span id="param-grid">grid</span></code> - признак отображения сетки</dd>
+<dd><code><span id="param-seed">seed</span></code> - зерно для повторного построения рисунка</dd>
+</dl>
 <hr>
 <div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">Settings</span>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;counts, int&nbsp;left, int&nbsp;right, int&nbsp;bottom, int&nbsp;top, int&nbsp;density, int&nbsp;step, boolean&nbsp;grid, long&nbsp;seed)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Проверенный набор параметров одного рисунка.</div>
+<div class="block">Хранит параметры одного рисунка. Границы области задаются целыми числами от −10 000 до 10 000.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -108,47 +120,47 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>private final int</code></div>
 <div class="col-second even-row-color"><code><a href="#bottom" class="member-name-link">bottom</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The field for the <code>bottom</code> record component.</div>
+<div class="block">The field for the <a href="#param-bottom"><code>bottom</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#counts" class="member-name-link">counts</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The field for the <code>counts</code> record component.</div>
+<div class="block">The field for the <a href="#param-counts"><code>counts</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color"><code>private final int</code></div>
 <div class="col-second even-row-color"><code><a href="#density" class="member-name-link">density</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The field for the <code>density</code> record component.</div>
+<div class="block">The field for the <a href="#param-density"><code>density</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color"><code>private final boolean</code></div>
 <div class="col-second odd-row-color"><code><a href="#grid" class="member-name-link">grid</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The field for the <code>grid</code> record component.</div>
+<div class="block">The field for the <a href="#param-grid"><code>grid</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color"><code>private final int</code></div>
 <div class="col-second even-row-color"><code><a href="#left" class="member-name-link">left</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The field for the <code>left</code> record component.</div>
+<div class="block">The field for the <a href="#param-left"><code>left</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color"><code>private final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#right" class="member-name-link">right</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The field for the <code>right</code> record component.</div>
+<div class="block">The field for the <a href="#param-right"><code>right</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color"><code>private final long</code></div>
 <div class="col-second even-row-color"><code><a href="#seed" class="member-name-link">seed</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The field for the <code>seed</code> record component.</div>
+<div class="block">The field for the <a href="#param-seed"><code>seed</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color"><code>private final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#step" class="member-name-link">step</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The field for the <code>step</code> record component.</div>
+<div class="block">The field for the <a href="#param-step"><code>step</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color"><code>private final int</code></div>
 <div class="col-second even-row-color"><code><a href="#top" class="member-name-link">top</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The field for the <code>top</code> record component.</div>
+<div class="block">The field for the <a href="#param-top"><code>top</code></a> record component.</div>
 </div>
 </div>
 </section>
@@ -171,7 +183,7 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;grid,
  long&nbsp;seed)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Фиксирует список и проверяет допустимость всей конфигурации.</div>
+<div class="block">Проверяет параметры и сохраняет неизменяемую копию списка количеств.</div>
 </div>
 </div>
 </section>
@@ -190,17 +202,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bottom()" class="member-name-link">bottom</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>bottom</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-bottom"><code>bottom</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#counts()" class="member-name-link">counts</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>counts</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-counts"><code>counts</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#density()" class="member-name-link">density</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>density</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-density"><code>density</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -210,7 +222,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#grid()" class="member-name-link">grid</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>grid</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-grid"><code>grid</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
@@ -220,27 +232,27 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#left()" class="member-name-link">left</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>left</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-left"><code>left</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#right()" class="member-name-link">right</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>right</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-right"><code>right</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#seed()" class="member-name-link">seed</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>seed</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-seed"><code>seed</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#step()" class="member-name-link">step</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>step</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-step"><code>step</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#top()" class="member-name-link">top</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>top</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-top"><code>top</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -268,63 +280,63 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="counts">
 <h3>counts</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">counts</span></div>
-<div class="block">The field for the <code>counts</code> record component.</div>
+<div class="block">The field for the <a href="#param-counts"><code>counts</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="left">
 <h3>left</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">left</span></div>
-<div class="block">The field for the <code>left</code> record component.</div>
+<div class="block">The field for the <a href="#param-left"><code>left</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="right">
 <h3>right</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">right</span></div>
-<div class="block">The field for the <code>right</code> record component.</div>
+<div class="block">The field for the <a href="#param-right"><code>right</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="bottom">
 <h3>bottom</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">bottom</span></div>
-<div class="block">The field for the <code>bottom</code> record component.</div>
+<div class="block">The field for the <a href="#param-bottom"><code>bottom</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="top">
 <h3>top</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">top</span></div>
-<div class="block">The field for the <code>top</code> record component.</div>
+<div class="block">The field for the <a href="#param-top"><code>top</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="density">
 <h3>density</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">density</span></div>
-<div class="block">The field for the <code>density</code> record component.</div>
+<div class="block">The field for the <a href="#param-density"><code>density</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="step">
 <h3>step</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">step</span></div>
-<div class="block">The field for the <code>step</code> record component.</div>
+<div class="block">The field for the <a href="#param-step"><code>step</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="grid">
 <h3>grid</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">grid</span></div>
-<div class="block">The field for the <code>grid</code> record component.</div>
+<div class="block">The field for the <a href="#param-grid"><code>grid</code></a> record component.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="seed">
 <h3>seed</h3>
 <div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">seed</span></div>
-<div class="block">The field for the <code>seed</code> record component.</div>
+<div class="block">The field for the <a href="#param-seed"><code>seed</code></a> record component.</div>
 </section>
 </li>
 </ul>
@@ -347,7 +359,22 @@ loadScripts(document, 'script');</script>
  int&nbsp;step,
  boolean&nbsp;grid,
  long&nbsp;seed)</span></div>
-<div class="block">Фиксирует список и проверяет допустимость всей конфигурации.</div>
+<div class="block">Проверяет параметры и сохраняет неизменяемую копию списка количеств.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>counts</code> - количество фигур каждого вида в порядке <a href="Kind.html" title="enum class in ru.drawing"><code>Kind</code></a>, суммарно до 600</dd>
+<dd><code>left</code> - левая граница области</dd>
+<dd><code>right</code> - правая граница, строго больше левой</dd>
+<dd><code>bottom</code> - нижняя граница области</dd>
+<dd><code>top</code> - верхняя граница, строго больше нижней</dd>
+<dd><code>density</code> - кучность расположения центров от 0 до 100 процентов</dd>
+<dd><code>step</code> - шаг сетки от 1 до 20 000 единиц</dd>
+<dd><code>grid</code> - признак отображения сетки</dd>
+<dd><code>seed</code> - зерно для повторного построения рисунка</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - если количество фигур, границы, кучность или шаг недопустимы либо видимая сетка содержит больше 120 шагов по любой оси</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - если список количеств или один из его элементов равны <code>null</code></dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -403,10 +430,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="counts()">
 <h3>counts</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">counts</span>()</div>
-<div class="block">Returns the value of the <code>counts</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-counts"><code>counts</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>counts</code> record component</dd>
+<dd>the value of the <a href="#param-counts"><code>counts</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -414,10 +441,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="left()">
 <h3>left</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">left</span>()</div>
-<div class="block">Returns the value of the <code>left</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-left"><code>left</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>left</code> record component</dd>
+<dd>the value of the <a href="#param-left"><code>left</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -425,10 +452,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="right()">
 <h3>right</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">right</span>()</div>
-<div class="block">Returns the value of the <code>right</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-right"><code>right</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>right</code> record component</dd>
+<dd>the value of the <a href="#param-right"><code>right</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -436,10 +463,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="bottom()">
 <h3>bottom</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">bottom</span>()</div>
-<div class="block">Returns the value of the <code>bottom</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-bottom"><code>bottom</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>bottom</code> record component</dd>
+<dd>the value of the <a href="#param-bottom"><code>bottom</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -447,10 +474,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="top()">
 <h3>top</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">top</span>()</div>
-<div class="block">Returns the value of the <code>top</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-top"><code>top</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>top</code> record component</dd>
+<dd>the value of the <a href="#param-top"><code>top</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -458,10 +485,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="density()">
 <h3>density</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">density</span>()</div>
-<div class="block">Returns the value of the <code>density</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-density"><code>density</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>density</code> record component</dd>
+<dd>the value of the <a href="#param-density"><code>density</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -469,10 +496,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="step()">
 <h3>step</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">step</span>()</div>
-<div class="block">Returns the value of the <code>step</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-step"><code>step</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>step</code> record component</dd>
+<dd>the value of the <a href="#param-step"><code>step</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -480,10 +507,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="grid()">
 <h3>grid</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">grid</span>()</div>
-<div class="block">Returns the value of the <code>grid</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-grid"><code>grid</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>grid</code> record component</dd>
+<dd>the value of the <a href="#param-grid"><code>grid</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -491,10 +518,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="seed()">
 <h3>seed</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">seed</span>()</div>
-<div class="block">Returns the value of the <code>seed</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-seed"><code>seed</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>seed</code> record component</dd>
+<dd>the value of the <a href="#param-seed"><code>seed</code></a> record component</dd>
 </dl>
 </section>
 </li>

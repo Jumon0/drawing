@@ -9,7 +9,15 @@ import javafx.scene.image.WritableImage;
 
 /** Запись снимка в PNG с подготовкой временного файла в целевом каталоге. */
 public final class Png {
-    /** Сохраняет пиксели снимка, удаляет промежуточный файл при ошибке. */
+    /**
+     * Записывает снимок во временный файл в целевом каталоге и переносит его по указанному пути.
+     *
+     * @param image снимок холста с данными о прозрачности пикселей
+     * @param target путь к PNG-файлу в существующем каталоге
+     * @throws IOException если указан каталог, недоступен кодировщик PNG или возникла ошибка файловой операции
+     * @throws SecurityException если доступ к файлу запрещён
+     * @throws NullPointerException если снимок или путь равны {@code null}
+     */
     public static void save(WritableImage image, Path target) throws IOException {
         Path absolute = target.toAbsolutePath().normalize();
         if (absolute.getParent() == null || Files.isDirectory(absolute))

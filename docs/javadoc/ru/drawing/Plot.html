@@ -135,7 +135,7 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(javafx.scene.canvas.Canvas,ru.drawing.Settings)" class="member-name-link">Plot</a><wbr>(javafx.scene.canvas.Canvas&nbsp;canvas,
  <a href="Settings.html" title="class in ru.drawing">Settings</a>&nbsp;s)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Вписывает область в холст с единым масштабом по осям.</div>
+<div class="block">Вписывает область в холст с единым масштабом по обеим осям.</div>
 </div>
 </div>
 </section>
@@ -154,7 +154,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#draw(java.util.List)" class="member-name-link">draw</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Figure.html" title="class in ru.drawing">Figure</a>&gt;&nbsp;figures)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Очищает холст, рисует область, сетку и фигуры в порядке модели.</div>
+<div class="block">Очищает холст, рисует область, при необходимости выводит сетку и обводит контуры по порядку.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#grid()" class="member-name-link">grid</a>()</code></div>
@@ -164,22 +164,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gridPen(int)" class="member-name-link">gridPen</a><wbr>(int&nbsp;coordinate)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Различает нулевую ось и обычную линию.</div>
+<div class="block">Задаёт цвет и толщину линии сетки.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#outline(ru.drawing.Figure)" class="member-name-link">outline</a><wbr>(<a href="Figure.html" title="class in ru.drawing">Figure</a>&nbsp;f)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Строит выбранный контур в экранных координатах.</div>
+<div class="block">Переводит размеры и положение фигуры в пиксели и рисует её контур.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) double</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#px(double)" class="member-name-link">px</a><wbr>(double&nbsp;x)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Переводит абсциссу в пиксели.</div>
+<div class="block">Переводит абсциссу в экранные координаты.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) double</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#py(double)" class="member-name-link">py</a><wbr>(double&nbsp;y)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Переводит ординату в пиксели с учётом направления оси.</div>
+<div class="block">Переводит ординату в экранные координаты с учётом направления оси Y.</div>
 </div>
 </div>
 </div>
@@ -247,7 +247,14 @@ loadScripts(document, 'script');</script>
 <h3>Plot</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Plot</span><wbr><span class="parameters">(javafx.scene.canvas.Canvas&nbsp;canvas,
  <a href="Settings.html" title="class in ru.drawing">Settings</a>&nbsp;s)</span></div>
-<div class="block">Вписывает область в холст с единым масштабом по осям.</div>
+<div class="block">Вписывает область в холст с единым масштабом по обеим осям.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>canvas</code> - холст JavaFX для рисования</dd>
+<dd><code>s</code> - параметры области и координатной сетки</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - если холст или параметры равны <code>null</code></dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -262,21 +269,39 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="px(double)">
 <h3>px</h3>
 <div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">px</span><wbr><span class="parameters">(double&nbsp;x)</span></div>
-<div class="block">Переводит абсциссу в пиксели.</div>
+<div class="block">Переводит абсциссу в экранные координаты.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>x</code> - абсцисса в координатах рисунка</dd>
+<dt>Returns:</dt>
+<dd>расстояние в пикселях от левого края холста по горизонтали</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="py(double)">
 <h3>py</h3>
 <div class="member-signature"><span class="return-type">double</span>&nbsp;<span class="element-name">py</span><wbr><span class="parameters">(double&nbsp;y)</span></div>
-<div class="block">Переводит ординату в пиксели с учётом направления оси.</div>
+<div class="block">Переводит ординату в экранные координаты с учётом направления оси Y.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>y</code> - ордината в координатах рисунка</dd>
+<dt>Returns:</dt>
+<dd>экранная координата в пикселях от верхнего края холста</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="draw(java.util.List)">
 <h3>draw</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">draw</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Figure.html" title="class in ru.drawing">Figure</a>&gt;&nbsp;figures)</span></div>
-<div class="block">Очищает холст, рисует область, сетку и фигуры в порядке модели.</div>
+<div class="block">Очищает холст, рисует область, при необходимости выводит сетку и обводит контуры по порядку.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>figures</code> - фигуры в порядке отрисовки</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - если список или одна из фигур равны <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -290,14 +315,22 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="gridPen(int)">
 <h3>gridPen</h3>
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">gridPen</span><wbr><span class="parameters">(int&nbsp;coordinate)</span></div>
-<div class="block">Различает нулевую ось и обычную линию.</div>
+<div class="block">Задаёт цвет и толщину линии сетки. Координатные оси выделяет более тёмным цветом.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>coordinate</code> - координата линии сетки по соответствующей оси</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="outline(ru.drawing.Figure)">
 <h3>outline</h3>
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">outline</span><wbr><span class="parameters">(<a href="Figure.html" title="class in ru.drawing">Figure</a>&nbsp;f)</span></div>
-<div class="block">Строит выбранный контур в экранных координатах.</div>
+<div class="block">Переводит размеры и положение фигуры в пиксели и рисует её контур.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>f</code> - фигура в координатах рисунка</dd>
+</dl>
 </section>
 </li>
 </ul>

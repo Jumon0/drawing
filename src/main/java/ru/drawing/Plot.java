@@ -13,7 +13,13 @@ public final class Plot {
     private final Settings s;
     private final double scale, ox, oy;
 
-    /** Вписывает область в холст с единым масштабом по осям. */
+    /**
+     * Вписывает область в холст с единым масштабом по обеим осям.
+     *
+     * @param canvas холст JavaFX для рисования
+     * @param s параметры области и координатной сетки
+     * @throws NullPointerException если холст или параметры равны {@code null}
+     */
     public Plot(Canvas canvas, Settings s) {
         this.s = s;
         g = canvas.getGraphicsContext2D();
@@ -23,13 +29,28 @@ public final class Plot {
         oy = canvas.getHeight() / 2 + (s.bottom() + s.top()) * scale / 2;
     }
 
-    /** Переводит абсциссу в пиксели. */
+    /**
+     * Переводит абсциссу в экранные координаты.
+     *
+     * @param x абсцисса в координатах рисунка
+     * @return расстояние в пикселях от левого края холста по горизонтали
+     */
     double px(double x) { return ox + x * scale; }
 
-    /** Переводит ординату в пиксели с учётом направления оси. */
+    /**
+     * Переводит ординату в экранные координаты с учётом направления оси Y.
+     *
+     * @param y ордината в координатах рисунка
+     * @return экранная координата в пикселях от верхнего края холста
+     */
     double py(double y) { return oy - y * scale; }
 
-    /** Очищает холст, рисует область, сетку и фигуры в порядке модели. */
+    /**
+     * Очищает холст, рисует область, при необходимости выводит сетку и обводит контуры по порядку.
+     *
+     * @param figures фигуры в порядке отрисовки
+     * @throws NullPointerException если список или одна из фигур равны {@code null}
+     */
     public void draw(List<Figure> figures) {
         g.setFill(Color.web("#eff1f3"));
         g.fillRect(0, 0, g.getCanvas().getWidth(), g.getCanvas().getHeight());
@@ -60,13 +81,21 @@ public final class Plot {
         }
     }
 
-    /** Различает нулевую ось и обычную линию. */
+    /**
+     * Задаёт цвет и толщину линии сетки. Координатные оси выделяет более тёмным цветом.
+     *
+     * @param coordinate координата линии сетки по соответствующей оси
+     */
     private void gridPen(int coordinate) {
         g.setStroke(Color.web(coordinate == 0 ? "#88949e" : "#dce1e5"));
         g.setLineWidth(coordinate == 0 ? 1.2 : 0.7);
     }
 
-    /** Строит выбранный контур в экранных координатах. */
+    /**
+     * Переводит размеры и положение фигуры в пиксели и рисует её контур.
+     *
+     * @param f фигура в координатах рисунка
+     */
     private void outline(Figure f) {
         double x = px(f.x()), y = py(f.y()), a = f.a() * scale, b = f.b() * scale;
         double v = f.sign() * b;

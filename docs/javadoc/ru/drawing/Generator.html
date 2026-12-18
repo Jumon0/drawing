@@ -129,19 +129,19 @@ loadScripts(document, 'script');</script>
  double&nbsp;spread,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Равномерно выбирает центр в симметрично сжатом допустимом интервале.</div>
+<div class="block">Выбирает координату центра так, чтобы фигура помещалась между границами области.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Figure.html" title="class in ru.drawing">Figure</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#generate(ru.drawing.Settings)" class="member-name-link">generate</a><wbr>(<a href="Settings.html" title="class in ru.drawing">Settings</a>&nbsp;s)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Строит ровно заказанное количество контуров.</div>
+<div class="block">Строит фигуры в порядке перечисления <a href="Kind.html" title="enum class in ru.drawing"><code>Kind</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static <a href="Figure.html" title="class in ru.drawing">Figure</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#next(ru.drawing.Settings,ru.drawing.Kind,java.util.Random)" class="member-name-link">next</a><wbr>(<a href="Settings.html" title="class in ru.drawing">Settings</a>&nbsp;s,
  <a href="Kind.html" title="enum class in ru.drawing">Kind</a>&nbsp;kind,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Выбирает размеры, позицию и ориентацию очередной фигуры.</div>
+<div class="block">Выбирает размеры, положение и ориентацию фигуры.</div>
 </div>
 </div>
 </div>
@@ -179,7 +179,15 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="generate(ru.drawing.Settings)">
 <h3>generate</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Figure.html" title="class in ru.drawing">Figure</a>&gt;</span>&nbsp;<span class="element-name">generate</span><wbr><span class="parameters">(<a href="Settings.html" title="class in ru.drawing">Settings</a>&nbsp;s)</span></div>
-<div class="block">Строит ровно заказанное количество контуров.</div>
+<div class="block">Строит фигуры в порядке перечисления <a href="Kind.html" title="enum class in ru.drawing"><code>Kind</code></a>. При одинаковых параметрах и зерне результат повторяется.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>s</code> - проверенные параметры рисунка</dd>
+<dt>Returns:</dt>
+<dd>неизменяемый список фигур в заданном количестве для каждого вида</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/NullPointerException.html" title="class or interface in java.lang" class="external-link">NullPointerException</a></code> - если <code>s</code> равен <code>null</code></dd>
+</dl>
 </section>
 </li>
 <li>
@@ -188,7 +196,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="Figure.html" title="class in ru.drawing">Figure</a></span>&nbsp;<span class="element-name">next</span><wbr><span class="parameters">(<a href="Settings.html" title="class in ru.drawing">Settings</a>&nbsp;s,
  <a href="Kind.html" title="enum class in ru.drawing">Kind</a>&nbsp;kind,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</span></div>
-<div class="block">Выбирает размеры, позицию и ориентацию очередной фигуры.</div>
+<div class="block">Выбирает размеры, положение и ориентацию фигуры. Для окружности обе полуоси равны.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>s</code> - параметры области и кучности</dd>
+<dd><code>kind</code> - вид создаваемой фигуры</dd>
+<dd><code>random</code> - общий генератор случайных чисел для рисунка</dd>
+<dt>Returns:</dt>
+<dd>фигура в координатах заданной области</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -199,7 +215,17 @@ loadScripts(document, 'script');</script>
  double&nbsp;radius,
  double&nbsp;spread,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Random.html" title="class or interface in java.util" class="external-link">Random</a>&nbsp;random)</span></div>
-<div class="block">Равномерно выбирает центр в симметрично сжатом допустимом интервале.</div>
+<div class="block">Выбирает координату центра так, чтобы фигура помещалась между границами области.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>min</code> - нижняя граница по выбранной оси</dd>
+<dd><code>max</code> - верхняя граница по выбранной оси</dd>
+<dd><code>radius</code> - половина размера фигуры вдоль этой оси</dd>
+<dd><code>spread</code> - доля допустимого разброса от 0 до 1. При нуле центр совпадает с серединой интервала</dd>
+<dd><code>random</code> - генератор случайных чисел</dd>
+<dt>Returns:</dt>
+<dd>координата центра фигуры по выбранной оси</dd>
+</dl>
 </section>
 </li>
 </ul>

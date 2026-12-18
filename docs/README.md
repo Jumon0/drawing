@@ -1,6 +1,6 @@
 # Javadoc · Генератор рисунка
 
-[Файлы Javadoc](javadoc/) · [Скачать архив v1.0.0](https://github.com/Jumon0/drawing/releases/download/v1.0.0/Drawing-javadoc.zip) · [Сборка через Gradle](../README.md#сборка-javadoc)
+[Файлы Javadoc](javadoc/) · [Скачать архив Javadoc](https://github.com/Jumon0/drawing/raw/refs/heads/main/docs/Drawing-javadoc.zip) · [Сборка через Gradle](../README.md#сборка-javadoc)
 
 Для просмотра с поиском и навигацией откройте в браузере `docs/javadoc/index.html` из локальной копии проекта. Если скачали только архив документации, распакуйте его и откройте `javadoc/index.html`.
 

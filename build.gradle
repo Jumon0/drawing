@@ -86,7 +86,13 @@ def javadocZip = tasks.register('javadocZip', Zip) {
     reproducibleFileOrder = true
 }
 
+def copyJavadocZip = tasks.register('copyJavadocZip', Copy) {
+    from javadocZip
+    into layout.projectDirectory.dir('docs')
+}
+
 tasks.register('syncJavadoc', Sync) {
+    dependsOn copyJavadocZip
     group = 'documentation'
     description = 'Refreshes the generated documentation in docs/javadoc.'
     from apiDocs

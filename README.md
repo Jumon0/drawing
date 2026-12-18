@@ -4,7 +4,7 @@
 
 Приложение генерирует рисунок из геометрических фигур по заданным количествам, границам координатной области и кучности. Управление параметрами осуществляется через графический интерфейс JavaFX.
 
-**[Javadoc — классы и методы](docs/README.md)** · [HTML-файлы](docs/javadoc/) · [Скачать Javadoc v1.0.0 (ZIP)](https://github.com/Jumon0/drawing/releases/download/v1.0.0/Drawing-javadoc.zip)
+**[Javadoc — классы и методы](docs/README.md)** · [HTML-файлы](docs/javadoc/) · [Скачать Javadoc (ZIP)](https://github.com/Jumon0/drawing/raw/refs/heads/main/docs/Drawing-javadoc.zip)
 
 В скачанном проекте откройте `docs/javadoc/index.html` в браузере. В отдельном архиве документации откройте `javadoc/index.html` после распаковки.
 
@@ -114,7 +114,7 @@ bash gradlew clean assembleProject
 | Собрать архив с HTML | `.\gradlew.bat javadocZip` | `bash gradlew javadocZip` |
 | Обновить [копию в репозитории](docs/javadoc/) | `.\gradlew.bat syncJavadoc` | `bash gradlew syncJavadoc` |
 
-Задача `syncJavadoc` синхронизирует содержимое `docs/javadoc/` с результатом генерации. Изменения в описаниях вносите в комментарии исходного кода. Затем выполните `syncJavadoc` и добавьте обновлённые файлы в коммит.
+Задача `syncJavadoc` обновляет HTML в `docs/javadoc/` и архив `docs/Drawing-javadoc.zip`. Изменения в описаниях вносите в комментарии исходного кода. Затем выполните `syncJavadoc` и добавьте обновлённые файлы в коммит.
 
 ## Тестирование
 

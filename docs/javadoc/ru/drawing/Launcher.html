@@ -125,7 +125,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#main(java.lang.String%5B%5D)" class="member-name-link">main</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Проверяет параметры запуска и открывает окно JavaFX.</div>
+<div class="block">Запускает графический интерфейс или сохраняет пример рисунка.</div>
 </div>
 </div>
 </div>
@@ -163,10 +163,13 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="main(java.lang.String[])">
 <h3>main</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">main</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;args)</span></div>
-<div class="block">Проверяет параметры запуска и открывает окно JavaFX.</div>
+<div class="block">Запускает графический интерфейс или сохраняет пример рисунка. При неверном формате аргументов завершает программу с кодом 2.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>args</code> - необязательные аргументы --sample и путь к PNG</dd>
+<dd><code>args</code> - пустой массив для обычного запуска или два аргумента, <code>--sample</code> и путь к PNG</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/IllegalStateException.html" title="class or interface in java.lang" class="external-link">IllegalStateException</a></code> - если JavaFX уже запускали в этой JVM или метод вызван из потока JavaFX Application Thread</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link">RuntimeException</a></code> - если при запуске или выполнении приложения возникла необработанная ошибка</dd>
 </dl>
 </section>
 </li>

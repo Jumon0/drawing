@@ -61,7 +61,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#add(javafx.scene.layout.GridPane,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">add(GridPane, String, String, String)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Добавляет подписанное текстовое поле и сохраняет его идентификатор.</div>
+<div class="block">Добавляет строку в форму и регистрирует поле по ключу.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:B">B</h2>
@@ -76,11 +76,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/Settings.html#bottom" class="member-name-link">bottom</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>bottom</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-bottom"><code>bottom</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#bottom()" class="member-name-link">bottom()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>bottom</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-bottom"><code>bottom</code></a> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:C">C</h2>
@@ -89,36 +89,36 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ru/drawing/DrawingApp.html#chooseFile(javafx.stage.Stage)" class="member-name-link">chooseFile(Stage)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Предлагает выбрать PNG и сообщает о результате записи.</div>
+<div class="block">Предлагает выбрать путь для сохранения PNG.</div>
 </dd>
 <dt><a href="ru/drawing/Kind.html#CIRCLE" class="member-name-link">CIRCLE</a> - Enum constant in enum class ru.drawing.<a href="ru/drawing/Kind.html" title="enum class in ru.drawing">Kind</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ru/drawing/Generator.html#coordinate(int,int,double,double,java.util.Random)" class="member-name-link">coordinate(int, int, double, double, Random)</a> - Static method in class ru.drawing.<a href="ru/drawing/Generator.html" title="class in ru.drawing">Generator</a></dt>
 <dd>
-<div class="block">Равномерно выбирает центр в симметрично сжатом допустимом интервале.</div>
+<div class="block">Выбирает координату центра так, чтобы фигура помещалась между границами области.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#counts" class="member-name-link">counts</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>counts</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-counts"><code>counts</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#counts()" class="member-name-link">counts()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>counts</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-counts"><code>counts</code></a> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
 <dl class="index">
 <dt><a href="ru/drawing/Settings.html#density" class="member-name-link">density</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>density</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-density"><code>density</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#density()" class="member-name-link">density()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>density</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-density"><code>density</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Plot.html#draw(java.util.List)" class="member-name-link">draw(List&lt;Figure&gt;)</a> - Method in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>
-<div class="block">Очищает холст, рисует область, сетку и фигуры в порядке модели.</div>
+<div class="block">Очищает холст, рисует область, при необходимости выводит сетку и обводит контуры по порядку.</div>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html" class="type-name-link" title="class in ru.drawing">DrawingApp</a> - Class in <a href="ru/drawing/package-summary.html">ru.drawing</a></dt>
 <dd>
@@ -139,7 +139,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#export(java.nio.file.Path)" class="member-name-link">export(Path)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Записывает видимую область холста по указанному пути.</div>
+<div class="block">Сохраняет снимок холста и записывает путь в журнал.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:F">F</h2>
@@ -156,7 +156,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#form()" class="member-name-link">form()</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Создаёт группу полей в порядке ввода параметров.</div>
+<div class="block">Заполняет форму начальными значениями и включает сетку.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:G">G</h2>
@@ -169,7 +169,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/Generator.html#generate(ru.drawing.Settings)" class="member-name-link">generate(Settings)</a> - Static method in class ru.drawing.<a href="ru/drawing/Generator.html" title="class in ru.drawing">Generator</a></dt>
 <dd>
-<div class="block">Строит ровно заказанное количество контуров.</div>
+<div class="block">Строит фигуры в порядке перечисления <a href="ru/drawing/Kind.html" title="enum class in ru.drawing"><code>Kind</code></a>.</div>
 </dd>
 <dt><a href="ru/drawing/Generator.html" class="type-name-link" title="class in ru.drawing">Generator</a> - Class in <a href="ru/drawing/package-summary.html">ru.drawing</a></dt>
 <dd>
@@ -183,7 +183,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ru/drawing/Settings.html#grid" class="member-name-link">grid</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>grid</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-grid"><code>grid</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Plot.html#grid()" class="member-name-link">grid()</a> - Method in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>
@@ -191,11 +191,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/Settings.html#grid()" class="member-name-link">grid()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>grid</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-grid"><code>grid</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Plot.html#gridPen(int)" class="member-name-link">gridPen(int)</a> - Method in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>
-<div class="block">Различает нулевую ось и обычную линию.</div>
+<div class="block">Задаёт цвет и толщину линии сетки.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:H">H</h2>
@@ -230,7 +230,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/Kind.html#%3Cinit%3E(java.lang.String)" class="member-name-link">Kind(String)</a> - Constructor for enum class ru.drawing.<a href="ru/drawing/Kind.html" title="enum class in ru.drawing">Kind</a></dt>
 <dd>
-<div class="block">Сохраняет подпись счётчика.</div>
+<div class="block">Сохраняет подпись поля количества фигур данного вида.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:L">L</h2>
@@ -247,11 +247,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/Settings.html#left" class="member-name-link">left</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>left</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-left"><code>left</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#left()" class="member-name-link">left()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>left</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-left"><code>left</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Kind.html#LINE" class="member-name-link">LINE</a> - Enum constant in enum class ru.drawing.<a href="ru/drawing/Kind.html" title="enum class in ru.drawing">Kind</a></dt>
 <dd>&nbsp;</dd>
@@ -262,25 +262,25 @@ loadScripts(document, 'script');</script>
 <dl class="index">
 <dt><a href="ru/drawing/Launcher.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class ru.drawing.<a href="ru/drawing/Launcher.html" title="class in ru.drawing">Launcher</a></dt>
 <dd>
-<div class="block">Проверяет параметры запуска и открывает окно JavaFX.</div>
+<div class="block">Запускает графический интерфейс или сохраняет пример рисунка.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:N">N</h2>
 <dl class="index">
 <dt><a href="ru/drawing/Generator.html#next(ru.drawing.Settings,ru.drawing.Kind,java.util.Random)" class="member-name-link">next(Settings, Kind, Random)</a> - Static method in class ru.drawing.<a href="ru/drawing/Generator.html" title="class in ru.drawing">Generator</a></dt>
 <dd>
-<div class="block">Выбирает размеры, позицию и ориентацию очередной фигуры.</div>
+<div class="block">Выбирает размеры, положение и ориентацию фигуры.</div>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#number(java.lang.String)" class="member-name-link">number(String)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Преобразует поле в целое число, указывая ошибочный параметр.</div>
+<div class="block">Считывает целое число, удаляя пробелы по краям строки.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:O">O</h2>
 <dl class="index">
 <dt><a href="ru/drawing/Plot.html#outline(ru.drawing.Figure)" class="member-name-link">outline(Figure)</a> - Method in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>
-<div class="block">Строит выбранный контур в экранных координатах.</div>
+<div class="block">Переводит размеры и положение фигуры в пиксели и рисует её контур.</div>
 </dd>
 <dt><a href="ru/drawing/Plot.html#ox" class="member-name-link">ox</a> - Variable in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>&nbsp;</dd>
@@ -297,7 +297,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/Plot.html#%3Cinit%3E(javafx.scene.canvas.Canvas,ru.drawing.Settings)" class="member-name-link">Plot(Canvas, Settings)</a> - Constructor for class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>
-<div class="block">Вписывает область в холст с единым масштабом по осям.</div>
+<div class="block">Вписывает область в холст с единым масштабом по обеим осям.</div>
 </dd>
 <dt><a href="ru/drawing/Png.html" class="type-name-link" title="class in ru.drawing">Png</a> - Class in <a href="ru/drawing/package-summary.html">ru.drawing</a></dt>
 <dd>
@@ -309,11 +309,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/Plot.html#px(double)" class="member-name-link">px(double)</a> - Method in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>
-<div class="block">Переводит абсциссу в пиксели.</div>
+<div class="block">Переводит абсциссу в экранные координаты.</div>
 </dd>
 <dt><a href="ru/drawing/Plot.html#py(double)" class="member-name-link">py(double)</a> - Method in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>
-<div class="block">Переводит ординату в пиксели с учётом направления оси.</div>
+<div class="block">Переводит ординату в экранные координаты с учётом направления оси Y.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:R">R</h2>
@@ -322,11 +322,11 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ru/drawing/Settings.html#right" class="member-name-link">right</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>right</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-right"><code>right</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#right()" class="member-name-link">right()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>right</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-right"><code>right</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/package-summary.html">ru.drawing</a> - package ru.drawing</dt>
 <dd>&nbsp;</dd>
@@ -337,41 +337,41 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="ru/drawing/Png.html#save(javafx.scene.image.WritableImage,java.nio.file.Path)" class="member-name-link">save(WritableImage, Path)</a> - Static method in class ru.drawing.<a href="ru/drawing/Png.html" title="class in ru.drawing">Png</a></dt>
 <dd>
-<div class="block">Сохраняет пиксели снимка, удаляет промежуточный файл при ошибке.</div>
+<div class="block">Записывает снимок во временный файл в целевом каталоге и переносит его по указанному пути.</div>
 </dd>
 <dt><a href="ru/drawing/Plot.html#scale" class="member-name-link">scale</a> - Variable in class ru.drawing.<a href="ru/drawing/Plot.html" title="class in ru.drawing">Plot</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ru/drawing/DrawingApp.html#sectionLabel(java.lang.String)" class="member-name-link">sectionLabel(String)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Оформляет заголовок группы элементов формы.</div>
+<div class="block">Создаёт заголовок раздела формы.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#seed" class="member-name-link">seed</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>seed</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-seed"><code>seed</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#seed()" class="member-name-link">seed()</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Разбирает зерно или выбирает его автоматически.</div>
+<div class="block">Определяет зерно генератора для текущего рисунка.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#seed()" class="member-name-link">seed()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>seed</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-seed"><code>seed</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html" class="type-name-link" title="class in ru.drawing">Settings</a> - Record Class in <a href="ru/drawing/package-summary.html">ru.drawing</a></dt>
 <dd>
-<div class="block">Проверенный набор параметров одного рисунка.</div>
+<div class="block">Хранит параметры одного рисунка.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#%3Cinit%3E(java.util.List,int,int,int,int,int,int,boolean,long)" class="member-name-link">Settings(List&lt;Integer&gt;, int, int, int, int, int, int, boolean, long)</a> - Constructor for record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Фиксирует список и проверяет допустимость всей конфигурации.</div>
+<div class="block">Проверяет параметры и сохраняет неизменяемую копию списка количеств.</div>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#showError(java.lang.String)" class="member-name-link">showError(String)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Показывает ошибку в строке состояния, сохраняя последний рисунок.</div>
+<div class="block">Выводит ошибку в строке состояния, сохраняя последний рисунок.</div>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#showWindow(javafx.stage.Stage)" class="member-name-link">showWindow(Stage)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Связывает реальные элементы формы, открывает окно и строит первый рисунок.</div>
+<div class="block">Создаёт форму, назначает обработчики кнопок и строит первый рисунок.</div>
 </dd>
 <dt><a href="ru/drawing/Figure.html#sign" class="member-name-link">sign</a> - Variable in record class ru.drawing.<a href="ru/drawing/Figure.html" title="class in ru.drawing">Figure</a></dt>
 <dd>
@@ -383,28 +383,28 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#start(javafx.stage.Stage)" class="member-name-link">start(Stage)</a> - Method in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>
-<div class="block">Создаёт окно, генерирует первый рисунок, поддерживает пакетный пример.</div>
+<div class="block">Открывает окно приложения.</div>
 </dd>
 <dt><a href="ru/drawing/DrawingApp.html#status" class="member-name-link">status</a> - Variable in class ru.drawing.<a href="ru/drawing/DrawingApp.html" title="class in ru.drawing">DrawingApp</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="ru/drawing/Settings.html#step" class="member-name-link">step</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>step</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-step"><code>step</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#step()" class="member-name-link">step()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>step</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-step"><code>step</code></a> record component.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:T">T</h2>
 <dl class="index">
 <dt><a href="ru/drawing/Settings.html#top" class="member-name-link">top</a> - Variable in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">The field for the <code>top</code> record component.</div>
+<div class="block">The field for the <a href="./ru/drawing/Settings.html#param-top"><code>top</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Settings.html#top()" class="member-name-link">top()</a> - Method in record class ru.drawing.<a href="ru/drawing/Settings.html" title="class in ru.drawing">Settings</a></dt>
 <dd>
-<div class="block">Returns the value of the <code>top</code> record component.</div>
+<div class="block">Returns the value of the <a href="./ru/drawing/Settings.html#param-top"><code>top</code></a> record component.</div>
 </dd>
 <dt><a href="ru/drawing/Figure.html#toString()" class="member-name-link">toString()</a> - Method in record class ru.drawing.<a href="ru/drawing/Figure.html" title="class in ru.drawing">Figure</a></dt>
 <dd>
